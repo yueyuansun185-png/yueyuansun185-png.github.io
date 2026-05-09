@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>孙月圆 - 旅游产品运营实习生 - 求职主页</title>
+    <!-- 引入 Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=Noto+Sans+SC:wght@400;500;700;900&display=swap" rel="stylesheet">
+    
+    <style>
+        /* ==================== 变量与主题设计 ==================== */
+        :root {
+            --font-main: 'Inter', 'Noto Sans SC', sans-serif;
+            --transition-smooth: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        /* 亮色模式（最新默认：白色为主，深绿点缀） */
+        :root[data-theme="light"] {
+            --bg-color: #ffffff; /* 纯白底色 */
+            --text-primary: #1a202c; /* 深灰色正文 */
+            --text-secondary: #4a5568; /* 次要文本 */
+            --text-highlight: #00695c; /* 深绿色点缀 */
+            --card-bg: rgba(255, 255, 255, 0.7);
+            --card-border: rgba(0, 105, 92, 0.15); /* 浅绿边框 */
+            --card-shadow: 0 10px 30px rgba(0, 105, 92, 0.05); /* 极浅的绿色阴影 */
+            --card-hover-bg: rgba(255, 255, 255, 1);
+            --blob-1: #e0f2f1; /* 极浅的绿光晕 */
+            --blob-2: #f1f8e9; /* 浅葱绿光晕 */
+            --blob-3: #e8f5e9; /* 浅薄荷绿光晕 */
+            --accent-gradient: linear-gradient(135deg, #004d40, #00897b); /* 深绿渐变 */
+            --tag-bg: rgba(0, 105, 92, 0.08); /* 浅绿标签底 */
+            --tag-text: #00695c; /* 深绿标签字 */
+            --btn-bg: #004d40;
+            --btn-text: #ffffff;
+            --timeline-line: #b2dfdb;
+        }
+
+        /* 暗色模式（保留作为切换选项，改为深邃黑绿调） */
+        :root[data-theme="dark"] {
+            --bg-color: #0b1311; 
+            --text-primary: #f0f6fc;
+            --text-secondary: #8ba8a2;
+            --text-highlight: #4db6ac; 
+            --card-bg: rgba(255, 255, 255, 0.03);
+            --card-border: rgba(77, 182, 172, 0.1);
+            --card-shadow: 0 16px 40px rgba(0, 0, 0, 0.6);
+            --card-hover-bg: rgba(255, 255, 255, 0.06);
+            --blob-1: #00332a;
+            --blob-2: #011f1c;
+            --blob-3: #004d40;
+            --accent-gradient: linear-gradient(135deg, #4db6ac, #80cbc4);
+            --tag-bg: rgba(77, 182, 172, 0.15);
+            --tag-text: #80cbc4;
+            --btn-bg: #4db6ac;
+            --btn-text: #00332a;
+            --timeline-line: #004d40;
+        }
+
+        /* ==================== 全局样式 ==================== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--font-main);
+            background-color: var(--bg-color);
+            color: var(--text-primary);
+            line-height: 1.6;
+            overflow-x: hidden;
+            transition: background-color 0.5s ease, color 0.5s ease;
+        }
+
+        a {
+            color: var(--text-primary);
+            text-decoration: none;
+            transition: var(--transition-smooth);
+        }
+
+        a:hover {
+            color: var(--text-highlight);
+        }
+
+        strong {
+            color: var(--text-highlight);
+            font-weight: 700;
+        }
+
+        /* ==================== 动态网格背景 ==================== */
+        .mesh-background {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            z-index: -1;
+            overflow: hidden;
+            background: var(--bg-color);
+        }
+
+        .blob {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(100px);
+            opacity: 0.8;
+            animation: float 20s infinite alternate cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .blob-1 {
+            width: 50vw;
+            height: 50vw;
+            background: var(--blob-1);
+            top: -10%;
+            left: -10%;
+        }
+
+        .blob-2 {
+            width: 45vw;
+            height: 45vw;
+            background: var(--blob-2);
+            bottom: -10%;
+            right: -10%;
+            animation-delay: -5s;
+        }
+
+        .blob-3 {
+            width: 35vw;
+            height: 35vw;
+            background: var(--blob-3);
+            top: 30%;
+            left: 30%;
+            animation-delay: -10s;
+        }
+
+        @keyframes float {
+            0% { transform: translate(0, 0) scale(1); }
+            100% { transform: translate(5%, 5%) scale(1.05); }
+        }
+
+        /* ==================== 布局与容器 ==================== */
+        .container {
+            max-width: 960px;
+            margin: 0 auto;
+            padding: 0 24px 60px;
+        }
+
+        section {
+            margin-bottom: 2rem;
+        }
+
+        /* ==================== 核心卖点区 (Hero Section) ==================== */
+        .hero {
+            min-height: 90vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            margin-bottom: 3rem;
+            padding-top: 4rem;
+        }
+
+        /* 头像样式 */
+        .avatar-container {
+            margin-bottom: 1.5rem;
+            position: relative;
+        }
+
+        .avatar {
+            width: 140px;
+            height: 140px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid var(--bg-color);
+            box-shadow: 0 12px 35px rgba(0, 105, 92, 0.2);
+            transition: var(--transition-smooth);
+        }
+
+        .avatar:hover {
+            transform: scale(1.05);
+            box-shadow: 0 15px 45px rgba(0, 105, 92, 0.3);
+        }
+
+        .hero h1 {
+            font-size: clamp(2.5rem, 6vw, 4rem);
+            font-weight: 900;
+            letter-spacing: 2px;
+            margin-bottom: 0.5rem;
+            background: var(--accent-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero h2 {
+            font-size: clamp(1.2rem, 3vw, 1.6rem);
+            font-weight: 700;
+            color: var(--text-highlight);
+            margin-bottom: 1.5rem;
+        }
+
+        .hero .edu-badges {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+            margin-bottom: 2rem;
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            font-weight: 500;
+        }
+
+        .hero .highlight-box {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            padding: 1.5rem 2rem;
+            border-radius: 20px;
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            box-shadow: var(--card-shadow);
+            max-width: 800px;
+            margin-bottom: 2.5rem;
+            font-size: 1.1rem;
+            font-weight: 500;
+            line-height: 1.8;
+            color: var(--text-primary);
+        }
+
+        .hero .contacts {
+            display: flex;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.8rem 1.8rem;
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 50px;
+            font-size: 0.95rem;
+            font-weight: 500;
+            color: var(--text-highlight);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            transition: var(--transition-smooth);
+            box-shadow: var(--card-shadow);
+        }
+
+        .contact-item:hover {
+            transform: translateY(-3px);
+            background: var(--text-highlight);
+            color: var(--bg-color);
+            border-color: var(--text-highlight);
+        }
+
+        /* ==================== 玻璃拟物化卡片 ==================== */
+        .section-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            color: var(--text-highlight);
+        }
+
+        .glass-card {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 20px;
+            padding: 2rem;
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            box-shadow: var(--card-shadow);
+            transition: var(--transition-smooth);
+        }
+
+        .hover-card:hover {
+            transform: translateY(-5px);
+            background: var(--card-hover-bg);
+            box-shadow: 0 15px 40px rgba(0, 105, 92, 0.12);
+            border-color: rgba(0, 105, 92, 0.3);
+        }
+
+        .grid-layout {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 1.5rem;
+        }
+
+        /* 通用卡片排版 */
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 0.5rem;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .card-header h3 {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+
+        .card-date {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            background: var(--tag-bg);
+            padding: 0.3rem 0.8rem;
+            border-radius: 8px;
+            font-weight: 500;
+        }
+
+        .card-subtitle {
+            font-size: 1rem;
+            color: var(--text-highlight);
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        .card-desc {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            text-align: justify;
+        }
+
+        /* ==================== 技能标签区 ==================== */
+        .skills-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.8rem;
+        }
+
+        .skill-tag {
+            background: var(--tag-bg);
+            color: var(--tag-text);
+            padding: 0.6rem 1.2rem;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            font-weight: 700;
+            border: 1px solid rgba(0, 105, 92, 0.1);
+            transition: var(--transition-smooth);
+            cursor: default;
+        }
+
+        .skill-tag:hover {
+            transform: translateY(-3px) scale(1.05);
+            background: var(--text-highlight);
+            color: var(--bg-color);
+            box-shadow: 0 6px 15px rgba(0, 105, 92, 0.2);
+        }
+
+        /* ==================== 主题切换按钮 ==================== */
+        .theme-toggle {
+            position: fixed;
+            top: 24px;
+            right: 24px;
+            z-index: 1000;
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background: var(--btn-bg);
+            border: none;
+            color: var(--btn-text);
+            cursor: pointer;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            box-shadow: 0 4px 15px rgba(0, 77, 64, 0.3);
+            transition: var(--transition-smooth);
+        }
+
+        .theme-toggle:hover {
+            transform: scale(1.1) rotate(15deg);
+            background: #00695c;
+        }
+
+        .theme-toggle svg {
+            width: 20px;
+            height: 20px;
+            fill: currentColor;
+            transition: var(--transition-smooth);
+        }
+
+        /* ==================== 动画效果 ==================== */
+        .fade-in-up {
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeInUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        @keyframes fadeInUp {
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .delay-1 { animation-delay: 0.1s; }
+        .delay-2 { animation-delay: 0.2s; }
+        .delay-3 { animation-delay: 0.3s; }
+        .delay-4 { animation-delay: 0.4s; }
+        .delay-5 { animation-delay: 0.5s; }
+        .delay-6 { animation-delay: 0.6s; }
+        .delay-7 { animation-delay: 0.7s; }
+
+        /* ==================== 响应式适配 ==================== */
+        @media (max-width: 768px) {
+            .container { padding: 0 16px 40px; }
+            .hero { padding-top: 2rem; min-height: 85vh; }
+            .avatar { width: 110px; height: 110px; }
+            .hero h1 { font-size: 2.5rem; }
+            .hero .highlight-box { padding: 1.2rem; font-size: 1rem; }
+            .glass-card { padding: 1.5rem; }
+            .theme-toggle { top: 16px; right: 16px; width: 40px; height: 40px; }
+            .theme-toggle svg { width: 18px; height: 18px; }
+            .card-header { flex-direction: column; gap: 0.4rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 动态网格背景 -->
+    <div class="mesh-background">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+    </div>
+
+    <!-- 模式切换按钮 (默认为月亮图标，因为初始是亮色) -->
+    <button class="theme-toggle" id="theme-toggle" aria-label="切换亮/暗模式">
+        <svg id="theme-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+            <path d="M12 3c-4.97 0-9 4.03-9 9s4.03 9 9 9 9-4.03 9-9c0-.46-.04-.92-.1-1.36-.98 1.37-2.58 2.26-4.4 2.26-3.03 0-5.5-2.47-5.5-5.5 0-1.82.89-3.42 2.26-4.4C12.92 3.04 12.46 3 12 3zm0 16c-3.86 0-7-3.14-7-7s3.14-7 7-7c.19 0 .38.01.56.04-1.57 1.1-2.56 2.92-2.56 4.96 0 3.31 2.69 6 6 6 2.04 0 3.86-.99 4.96-2.56.03.18.04.37.04.56 0 3.86-3.14 7-7 7z"/>
+        </svg>
+    </button>
+
+    <main class="container">
+        
+        <!-- 第一屏：核心卖点区 -->
+        <section class="hero fade-in-up delay-1">
+            <!-- 加入了头像，同目录下需有 avatar.jpg -->
+            <div class="avatar-container">
+                <img src="avatar.jpg" alt="孙月圆" class="avatar" onerror="this.src='https://via.placeholder.com/150/e0f2f1/00695c?text=Photo'">
+            </div>
+            
+            <h1>孙月圆</h1>
+            <h2>旅游产品运营实习生</h2>
+            
+            <div class="edu-badges">
+                <span>🎓 中山大学 · 旅游管理 · 硕士在读 (2025.09-至今)</span>
+                <span>🎓 华南师范大学 · 旅游管理 · 本科 (2021.09-2025.06)</span>
+            </div>
+
+            <div class="highlight-box">
+                “文旅+教育复合背景，独立完成研学产品设计与落地，<br>具备新媒体运营与项目管理实战经验”
+            </div>
+
+            <div class="contacts">
+                <a href="mailto:sunyy63@mail2.sysu.edu.cn" class="contact-item">
+                    📧 sunyy63@mail2.sysu.edu.cn
+                </a>
+                <a href="tel:15587336307" class="contact-item">
+                    📱 15587336307
+                </a>
+            </div>
+        </section>
+
+        <!-- 第二段：关于我 -->
+        <section class="glass-card hover-card fade-in-up delay-2">
+            <h2 class="section-title">🙋‍♀️ 关于我</h2>
+            <p class="card-desc">
+                中山大学旅游管理硕士在读，本科毕业于华南师范大学旅游管理专业。拥有文旅产品策划、研学路线设计与新媒体运营的复合经验。擅长从0到1独立完成产品设计并推动落地，具备良好的跨部门沟通与项目统筹能力。
+            </p>
+        </section>
+
+        <!-- 第三段：教育背景 -->
+        <section class="glass-card hover-card fade-in-up delay-3">
+            <h2 class="section-title">🎓 教育背景</h2>
+            <div class="grid-layout" style="grid-template-columns: 1fr;">
+                <div style="border-left: 3px solid var(--text-highlight); padding-left: 1.2rem; margin-bottom: 1.5rem;">
+                    <div class="card-header" style="margin-bottom: 0;">
+                        <h3>中山大学</h3>
+                        <span class="card-date">2025.09 - 至今</span>
+                    </div>
+                    <div class="card-subtitle" style="margin-bottom: 0;">旅游管理 · 硕士</div>
+                </div>
+                <div style="border-left: 3px solid var(--timeline-line); padding-left: 1.2rem;">
+                    <div class="card-header" style="margin-bottom: 0;">
+                        <h3>华南师范大学</h3>
+                        <span class="card-date">2021.09 - 2025.06</span>
+                    </div>
+                    <div class="card-subtitle" style="margin-bottom: 0;">旅游管理 · 本科</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 第四段：技能栈 -->
+        <section class="glass-card hover-card fade-in-up delay-4">
+            <h2 class="section-title">🛠 核心技能</h2>
+            <div class="skills-container">
+                <span class="skill-tag">研学产品设计</span>
+                <span class="skill-tag">路线策划与计调</span>
+                <span class="skill-tag">方案撰写</span>
+                <span class="skill-tag">新媒体运营（小红书）</span>
+                <span class="skill-tag">数据分析基础</span>
+                <span class="skill-tag">项目管理</span>
+                <span class="skill-tag">英语（CET-6）</span>
+                <span class="skill-tag">Office/WPS 高效办公</span>
+            </div>
+        </section>
+
+        <!-- 第五段：实习/工作经历 -->
+        <section class="fade-in-up delay-5">
+            <h2 class="section-title">💼 实习/工作经历</h2>
+            <div class="grid-layout">
+                <!-- 经历 1 -->
+                <div class="glass-card hover-card">
+                    <div class="card-header">
+                        <h3>寻芳旅行社</h3>
+                        <span class="card-date">2024.07 - 2025.01</span>
+                    </div>
+                    <div class="card-subtitle">旅游策划与计调专员</div>
+                    <p class="card-desc">
+                        独立负责多条旅游线路的设计与优化，涵盖省内短线及跨省长线产品；统筹协调酒店、交通、景区等资源方，完成团队计调全流程工作；同时承担客户咨询、行前说明会等运营支持，<strong>深度参与旅行社全业务流程</strong>。
+                    </p>
+                </div>
+                
+                <!-- 经历 2 -->
+                <div class="glass-card hover-card">
+                    <div class="card-header">
+                        <h3>广州市番禺区大学城科教文旅服务中心</h3>
+                        <span class="card-date">2023.04 - 2023.08</span>
+                    </div>
+                    <div class="card-subtitle">公共事务部 实习生</div>
+                    <p class="card-desc">
+                        <strong>独立完成</strong>研学产品设计，从需求调研、方案撰写到路线踩点全程负责；协助研学活动统筹，独立跟进<strong>2条</strong>研学路线落地执行，累计服务学生<strong>200+</strong>人次；负责项目文书编辑与方案策划，产出多份标准化策划文档。
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 第六段：项目/运营经历 -->
+        <section class="fade-in-up delay-6">
+            <h2 class="section-title">🚀 项目/运营经历</h2>
+            <div class="grid-layout" style="grid-template-columns: 1fr;">
+                <div class="glass-card hover-card">
+                    <div class="card-header">
+                        <h3>考研方向小红书账号运营</h3>
+                        <span class="card-date">独立运营</span>
+                    </div>
+                    <p class="card-desc">
+                        独立完成选题策划、内容制作与社群维护全流程。累计发布笔记<strong>80+</strong>篇，获赞与收藏<strong>1.4w+</strong>，粉丝增长至<strong>1,300+</strong>；通过账号引流与知识付费转化，累计实现<strong>1w+元</strong>收入。
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 第七段：比赛经历 -->
+        <section class="fade-in-up delay-7">
+            <h2 class="section-title">🏆 比赛经历</h2>
+            <div class="grid-layout">
+                <div class="glass-card hover-card">
+                    <div class="card-header">
+                        <h3>Cesim尖峰时刻酒店管理模拟大赛</h3>
+                        <span class="card-date">国家级二等奖</span>
+                    </div>
+                    <p class="card-desc">
+                        使用全球模拟系统，高度还原酒店多场景运营；覆盖前厅管理、收益管理、餐饮运营等核心模块；结合数字化转型与可持续发展理念制定经营策略。
+                    </p>
+                </div>
+                <div class="glass-card hover-card">
+                    <div class="card-header">
+                        <h3>华南师范大学校园提案大赛</h3>
+                        <span class="card-date">校园十佳提案</span>
+                    </div>
+                    <p class="card-desc">
+                        针对高校图书馆占座问题，设计“图书馆智能储物柜+占座管理系统”解决方案；完成需求调研、方案设计与现场答辩，从全校<strong>100+</strong>份提案中脱颖而出。
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 第八段：学生工作经历 -->
+        <section class="fade-in-up delay-7">
+            <h2 class="section-title">📋 学生工作经历</h2>
+            <div class="grid-layout">
+                <div class="glass-card hover-card">
+                    <div class="card-header">
+                        <h3>兼职辅导员</h3>
+                        <span class="card-date">2025.06 - 2026.04</span>
+                    </div>
+                    <p class="card-desc">协助辅导员开展研究生日常管理工作，覆盖学生<strong>100+</strong>人；组织策划多场学术讲座与班级活动。</p>
+                </div>
+                
+                <div class="glass-card hover-card">
+                    <div class="card-header">
+                        <h3>兼职班主任</h3>
+                        <span class="card-date">2023.09 - 2024.06</span>
+                    </div>
+                    <p class="card-desc">负责大一新生班级的适应引导与班级建设，定期开展班会与一对一谈心。</p>
+                </div>
+
+                <div class="glass-card hover-card">
+                    <div class="card-header">
+                        <h3>班级团支书</h3>
+                        <span class="card-date">2022.09 - 2025.06</span>
+                    </div>
+                    <p class="card-desc">连续三年担任团支书，组织团日活动<strong>20+</strong>场，班级获评校级优秀团支部。</p>
+                </div>
+            </div>
+        </section>
+        
+    </main>
+
+    <!-- 交互脚本 -->
+    <script>
+        // 平滑的暗/亮色模式切换逻辑
+        const themeToggleBtn = document.getElementById('theme-toggle');
+        const htmlElement = document.documentElement;
+        const themeIcon = document.getElementById('theme-icon');
+
+        // SVG 图标路径 (Sun & Moon)
+        const sunPath = "M12 7c-2.76 0-5 2.24-5 5s2.24 5 5 5 5-2.24 5-5-2.24-5-5-5zm0 8c-1.65 0-3-1.35-3-3s1.35-3 3-3 3 1.35 3 3-1.35 3-3 3zm0-14c-.55 0-1 .45-1 1v2c0 .55.45 1 1 1s1-.45 1-1V2c0-.55-.45-1-1-1zm0 18c-.55 0-1 .45-1 1v2c0 .55.45 1 1 1s1-.45 1-1v-2c0-.55-.45-1-1-1zM5.99 4.58c-.39-.39-1.03-.39-1.41 0-.39.39-.39 1.03 0 1.41l1.06 1.06c.39.39 1.03.39 1.41 0 .39-.39.39-1.03 0-1.41L5.99 4.58zm12.37 12.37c-.39-.39-1.03-.39-1.41 0-.39.39-.39 1.03 0 1.41l1.06 1.06c.39.39 1.03.39 1.41 0 .39-.39.39-1.03 0-1.41l-1.06-1.06zm1.06-10.96c.39-.39.39-1.03 0-1.41-.39-.39-1.03-.39-1.41 0l-1.06 1.06c-.39.39-.39 1.03 0 1.41.39.39 1.03.39 1.41 0l1.06-1.06zM7.05 18.36c.39-.39.39-1.03 0-1.41-.39-.39-1.03-.39-1.41 0l-1.06 1.06c-.39.39-.39 1.03 0 1.41.39.39 1.03.39 1.41 0l1.06-1.06zM21 11h-2c-.55 0-1 .45-1 1s.45 1 1 1h2c.55 0 1-.45 1-1s-.45-1-1-1zM4 11H2c-.55 0-1 .45-1 1s.45 1 1 1h2c.55 0 1-.45 1-1s-.45-1-1-1z";
+        const moonPath = "M12 3c-4.97 0-9 4.03-9 9s4.03 9 9 9 9-4.03 9-9c0-.46-.04-.92-.1-1.36-.98 1.37-2.58 2.26-4.4 2.26-3.03 0-5.5-2.47-5.5-5.5 0-1.82.89-3.42 2.26-4.4C12.92 3.04 12.46 3 12 3zm0 16c-3.86 0-7-3.14-7-7s3.14-7 7-7c.19 0 .38.01.56.04-1.57 1.1-2.56 2.92-2.56 4.96 0 3.31 2.69 6 6 6 2.04 0 3.86-.99 4.96-2.56.03.18.04.37.04.56 0 3.86-3.14 7-7 7z";
+
+        themeToggleBtn.addEventListener('click', () => {
+            const currentTheme = htmlElement.getAttribute('data-theme');
+            if (currentTheme === 'light') {
+                htmlElement.setAttribute('data-theme', 'dark');
+                themeIcon.innerHTML = `<path d="${sunPath}"/>`;
+            } else {
+                htmlElement.setAttribute('data-theme', 'light');
+                themeIcon.innerHTML = `<path d="${moonPath}"/>`;
+            }
+        });
+    </script>
+</body>
+</html>
